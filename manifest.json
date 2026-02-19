@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Youtube Friction",
+  "version": "1.0",
+  "description": "Display a pop-up which requires users to name the reason for clicking onto new videos and wait before opening video to act as psychological friction and reduce youtube usage",
+  
+  "content_scripts": [     
+	{       "matches": ["*://*.youtube.com/*"],       
+	"js": ["scripts/popup.js", "scripts/main.js"]     
+	}   ] 
+}
