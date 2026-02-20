@@ -1,28 +1,16 @@
 
-console.log("main.js loaded!");
+//console.log("main.js loaded!");
 
-const pushState = history.pushState;
+//TODO: Attempt to find non-polling option to detect click on new video.
 
-const replaceState = history.replaceState;
+let lastUrl = location.href;
 
-history.replaceState = function(state, title, url) {
-  replaceState.apply(this, arguments);
-  window.dispatchEvent(new Event('urlchange'));
-};
+setInterval(() => {
+  if (location.href !== lastUrl) {
+    lastUrl = location.href;
+    injectPopup();
+  }
+}, 300);
 
-history.pushState = function(state, title, url) {
-  pushState.apply(this, arguments);
-  window.dispatchEvent(new Event('urlchange'));
-}
-
-window.addEventListener('urlchange', () => {
-  console.log("URL changed to:", location.href);
-  injectPopup();
-});
-
-window.addEventListener('popstate', () => {
-  console.log("URL changed via back/forward:", location.href);
-  injectPopup();
-});
-
+// Call on main for inital load of youtube too.
 injectPopup();

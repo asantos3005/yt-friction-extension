@@ -1,6 +1,8 @@
-console.log("main.js loaded!");
+//console.log("popup.js loaded!");
 
 function injectPopup() {
+  //console.log("injectPopup fired");
+  
   // Avoid multiple popups
   if (document.querySelector('#youtube-friction-popup')) return;
 
@@ -13,7 +15,7 @@ function injectPopup() {
     left: 0,
     width: '100vw',
     height: '100vh',
-    backgroundColor: 'rgba(0,0,0,0.7)',
+    backgroundColor: 'rgba(0, 0, 0, 0.88)',
     color: '#fff',
     display: 'flex',
     flexDirection: 'column',
@@ -53,7 +55,7 @@ function injectPopup() {
   });
 
   // Optional delay before allowing click
-  const delaySeconds = 5;
+  const delaySeconds = 8;
   submit.disabled = true;
   const countdown = document.createElement('span');
   countdown.textContent = `Wait ${delaySeconds}s...`;
@@ -81,8 +83,11 @@ function injectPopup() {
   // Add overlay to document
   document.body.appendChild(overlay);
 
-  // Pause video until user submits
+  // debugging check if yt actually uses native video element
   const video = document.querySelector('video');
+  console.log("Video element exists - Video element:", video);
+
+  //const video = document.querySelector('video');
   if (video) video.pause();
 }
 
